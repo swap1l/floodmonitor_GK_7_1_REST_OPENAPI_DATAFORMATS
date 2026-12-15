@@ -4,3 +4,7 @@ build/
 *.iml
 out/
 .DS_Store
+__pycache__/
+*.pyc
+.venv/
+client/*_pb2*.py
