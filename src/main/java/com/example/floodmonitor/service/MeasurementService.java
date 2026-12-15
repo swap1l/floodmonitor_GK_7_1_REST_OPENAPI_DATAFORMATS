@@ -7,6 +7,7 @@ import com.example.floodmonitor.model.Station;
 import com.example.floodmonitor.model.StationStatus;
 import com.example.floodmonitor.model.Statistics;
 import com.example.floodmonitor.model.WarningLevel;
+import com.example.floodmonitor.grpc.stream.MeasurementSubscriptionManager;
 import com.example.floodmonitor.repository.MeasurementRepository;
 import com.example.floodmonitor.repository.StationRepository;
 import org.springframework.stereotype.Service;
@@ -27,14 +28,17 @@ public class MeasurementService {
     private final MeasurementRepository measurementRepository;
     private final StationService stationService;
     private final WarningLevelService warningLevelService;
+    private final MeasurementSubscriptionManager subscriptionManager;
     private final MeasurementSimulator simulator = new MeasurementSimulator(new Random());
 
     public MeasurementService(StationRepository stationRepository, MeasurementRepository measurementRepository,
-                              StationService stationService, WarningLevelService warningLevelService) {
+                              StationService stationService, WarningLevelService warningLevelService,
+                              MeasurementSubscriptionManager subscriptionManager) {
         this.stationRepository = stationRepository;
         this.measurementRepository = measurementRepository;
         this.stationService = stationService;
         this.warningLevelService = warningLevelService;
+        this.subscriptionManager = subscriptionManager;
     }
 
     /** Erzeugt für jede aktive, nicht ausgefallene Station eine neue Messung zum Zeitpunkt {@code timestamp}. */
@@ -54,6 +58,7 @@ public class MeasurementService {
         measurement.setWarningLevel(warningLevelService.calculate(station, measurement, previous));
         measurementRepository.save(measurement);
         station.setStatus(measurement.getStatus());
+        subscriptionManager.publish(measurement);
         return measurement;
     }
 
