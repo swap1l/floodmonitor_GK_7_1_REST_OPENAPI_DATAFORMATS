@@ -19,7 +19,7 @@ public class StationRepository {
     private final Map<String, Station> stations = new ConcurrentSkipListMap<>();
 
     public StationRepository() {
-        // id, name, river, location, normal, warning, critical (cm), active, mean flow (m³/s), base temperature (°C)
+        // id, name, river, location, normal, warning, critical (cm), active, mean flow (m^3/s), base temperature (°C)
         save(new Station("ST-001", "Wien Reichsbrücke", "Donau", new Location(48.2289, 16.4106),
                 280, 450, 600, true, 1900, 14));
         save(new Station("ST-002", "Linz", "Donau", new Location(48.3069, 14.2858),
@@ -45,7 +45,7 @@ public class StationRepository {
         return station;
     }
 
-    /** Speichert die Station nur, wenn die ID noch frei ist. */
+    // Speichert die Station nur, wenn die ID noch frei ist.
     public boolean saveIfAbsent(Station station) {
         return stations.putIfAbsent(station.getId(), station) == null;
     }

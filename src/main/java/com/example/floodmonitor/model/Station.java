@@ -11,7 +11,7 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 @JacksonXmlRootElement(localName = "station")
 @JsonPropertyOrder({"id", "name", "river", "location", "normalWaterLevel", "warningWaterLevel",
         "criticalWaterLevel", "isActive", "status", "currentWarningLevel"})
-public class Station {
+public class    Station {
     private String id;
     private String name;
     private String river;

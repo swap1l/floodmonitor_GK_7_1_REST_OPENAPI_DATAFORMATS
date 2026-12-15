@@ -32,15 +32,11 @@ import java.time.Instant;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/api/v1/stations",
-        produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+@RequestMapping(path = "/api/v1/stations", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
 @Tag(name = "Stationen", description = "Messstationen, Messwerte und Statistik")
-@ApiResponse(responseCode = "400", description = "Ungültige Eingabe (Parameter, Zeitraum, Limit, Warnstufe)",
-        content = @Content(schema = @Schema(implementation = ApiError.class)))
-@ApiResponse(responseCode = "406", description = "Accept-Header verlangt weder JSON noch XML (ohne Body)",
-        content = @Content)
-@ApiResponse(responseCode = "500", description = "Interner Fehler (ohne Stacktrace)",
-        content = @Content(schema = @Schema(implementation = ApiError.class)))
+@ApiResponse(responseCode = "400", description = "Ungültige Eingabe (Parameter, Zeitraum, Limit, Warnstufe)", content = @Content(schema = @Schema(implementation = ApiError.class)))
+@ApiResponse(responseCode = "406", description = "Accept-Header verlangt weder JSON noch XML (ohne Body)", content = @Content)
+@ApiResponse(responseCode = "500", description = "Interner Fehler (ohne Stacktrace)", content = @Content(schema = @Schema(implementation = ApiError.class)))
 public class StationController {
 
     private final StationService stationService;
@@ -119,8 +115,7 @@ public class StationController {
 
     @Operation(summary = "Historische Messwerte abrufen", description = "Neueste zuerst. from/to sind inklusive.")
     @ApiResponse(responseCode = "200", description = "Liste der Messungen")
-    @ApiResponse(responseCode = "404", description = "Station nicht gefunden",
-            content = @Content(schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "404", description = "Station nicht gefunden", content = @Content(schema = @Schema(implementation = ApiError.class)))
     @GetMapping({"/{stationId}/measurements", "/{stationId}/measurements/xml"})
     public List<Measurement> getMeasurements(
             @Parameter(example = "ST-001") @PathVariable String stationId,
@@ -128,19 +123,16 @@ public class StationController {
             @RequestParam(required = false) Instant from,
             @Parameter(description = "Ende (ISO-8601), darf nicht vor from liegen", example = "2026-05-01T12:00:00Z")
             @RequestParam(required = false) Instant to,
-            @Parameter(description = "maximale Anzahl, 1–" + MeasurementService.MAX_LIMIT
-                    + ", Standard " + MeasurementService.DEFAULT_LIMIT)
+            @Parameter(description = "maximale Anzahl, 1–" + MeasurementService.MAX_LIMIT + ", Standard " + MeasurementService.DEFAULT_LIMIT)
             @RequestParam(required = false) Integer limit,
             @Parameter(description = "nur Messungen mit dieser Warnstufe")
             @RequestParam(required = false) WarningLevel warningLevel) {
         return measurementService.getHistory(stationId, from, to, limit, warningLevel);
     }
 
-    @Operation(summary = "Statistik einer Station",
-            description = "Min/Max/Durchschnitt Wasserstand, Durchschnitt Durchfluss, Niederschlagssumme, Anzahl Messungen/Warnungen.")
+    @Operation(summary = "Statistik einer Station", description = "Min/Max/Durchschnitt Wasserstand, Durchschnitt Durchfluss, Niederschlagssumme, Anzahl Messungen/Warnungen.")
     @ApiResponse(responseCode = "200", description = "Statistik")
-    @ApiResponse(responseCode = "404", description = "Station nicht gefunden",
-            content = @Content(schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "404", description = "Station nicht gefunden", content = @Content(schema = @Schema(implementation = ApiError.class)))
     @GetMapping({"/{stationId}/statistics", "/{stationId}/statistics/xml"})
     public Statistics getStatistics(@Parameter(example = "ST-001") @PathVariable String stationId,
                                     @RequestParam(required = false) Instant from,
