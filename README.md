@@ -6,22 +6,22 @@ wichtigsten Codes Schritt für Schritt in [dokumentation.md](dokumentation.md).
 
 ## Inhalt der Abgabe
 
-| Gefordert | Wo |
-|---|---|
-| vollständiger Quellcode | [`src/main/java`](src/main/java/com/example/floodmonitor), Webclient in [`src/main/resources/static`](src/main/resources/static) |
-| README.md | diese Datei |
-| Build-Konfiguration | [`build.gradle`](build.gradle), [`settings.gradle`](settings.gradle), Gradle Wrapper (`gradlew`, `gradlew.bat`) |
+| Gefordert                                        | Wo                                                                                                                                                                                                                |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| vollständiger Quellcode                          | [`src/main/java`](src/main/java/com/example/floodmonitor), Webclient in [`src/main/resources/static`](src/main/resources/static)                                                                                  |
+| README.md                                        | diese Datei                                                                                                                                                                                                       |
+| Build-Konfiguration                              | [`build.gradle`](build.gradle), [`settings.gradle`](settings.gradle), Gradle Wrapper (`gradlew`, `gradlew.bat`)                                                                                                   |
 | Konfigurationsbeispiel ohne geheime Zugangsdaten | [`application.example.properties`](application.example.properties), [`application.properties`](src/main/resources/application.properties) – [Konfiguration](#konfiguration-srcmainresourcesapplicationproperties) |
-| automatisierte Tests | [`src/test`](src/test/java/com/example/floodmonitor) – [Automatisierte Tests](#automatisierte-tests) |
-| API-Dokumentation | [`docs/openapi.yaml`](docs/openapi.yaml), [`docs/openapi.json`](docs/openapi.json), live unter `/swagger-ui.html` – [API-Dokumentation](#api-dokumentation-openapi) |
-| Architektur- und Datenmodellbeschreibung | [Architektur](#architektur), [Datenmodell](#datenmodell) |
-| Dokumentation der Simulationsregeln | [Simulationsregeln](#simulationsregeln), [Warnstufen](#warnstufen) |
-| Startanleitung | [Start](#start) |
-| Beispiele für JSON- und XML-Anfragen | [JSON und XML](#json-und-xml-content-negotiation) |
-| Screenshots des Webclients | [`docs/screenshots`](docs/screenshots) – [Screenshots](#screenshots) |
-| kurze Reflexion | [Reflexion](#reflexion) |
-| Fragestellungen (mit Quellen) | [Fragestellungen](#fragestellungen) |
-| Dokumentation der AI-Prompts | [AI-Prompts](#dokumentation-der-ai-prompts) |
+| automatisierte Tests                             | [`src/test`](src/test/java/com/example/floodmonitor) – [Automatisierte Tests](#automatisierte-tests)                                                                                                              |
+| API-Dokumentation                                | [`docs/openapi.yaml`](docs/openapi.yaml), [`docs/openapi.json`](docs/openapi.json), live unter `/swagger-ui.html` – [API-Dokumentation](#api-dokumentation-openapi)                                               |
+| Architektur- und Datenmodellbeschreibung         | [Architektur](#architektur), [Datenmodell](#datenmodell)                                                                                                                                                          |
+| Dokumentation der Simulationsregeln              | [Simulationsregeln](#simulationsregeln), [Warnstufen](#warnstufen)                                                                                                                                                |
+| Startanleitung                                   | [Start](#start)                                                                                                                                                                                                   |
+| Beispiele für JSON- und XML-Anfragen             | [JSON und XML](#json-und-xml-content-negotiation)                                                                                                                                                                 |
+| Screenshots des Webclients                       | [`docs/screenshots`](docs/screenshots) – [Screenshots](#screenshots)                                                                                                                                              |
+| kurze Reflexion                                  | [Reflexion](#reflexion)                                                                                                                                                                                           |
+| Fragestellungen (mit Quellen)                    | [Fragestellungen](#fragestellungen)                                                                                                                                                                               |
+| Dokumentation der AI-Prompts                     | [AI-Prompts](#dokumentation-der-ai-prompts)                                                                                                                                                                       |
 
 ## Start
 
@@ -34,22 +34,25 @@ Voraussetzung: Java 17 oder neuer (Gradle Wrapper ist enthalten).
 
 Nach dem Start:
 
-| URL | Inhalt |
-|---|---|
-| http://localhost:8080/ | Webclient |
-| http://localhost:8080/api/v1/stations | API (Basis-URL `/api/v1`) |
-| http://localhost:8080/swagger-ui.html | API-Dokumentation (Swagger UI) |
-| http://localhost:8080/v3/api-docs | OpenAPI-Beschreibung als JSON (`/v3/api-docs.yaml` als YAML) |
+| URL                                   | Inhalt                                                       |
+| ------------------------------------- | ------------------------------------------------------------ |
+| http://localhost:8080/                | Webclient                                                    |
+| http://localhost:8080/api/v1/stations | API (Basis-URL `/api/v1`)                                    |
+| http://localhost:8080/swagger-ui.html | API-Dokumentation (Swagger UI)                               |
+| http://localhost:8080/v3/api-docs     | OpenAPI-Beschreibung als JSON (`/v3/api-docs.yaml` als YAML) |
 
 ### Konfiguration (`src/main/resources/application.properties`)
 
-| Property | Standard | Bedeutung |
-|---|---:|---|
-| `simulation.interval` | `10000` | Intervall zwischen zwei Messungen (ms) |
-| `simulation.enabled` | `true` | Simulation an/aus (in Tests `false`) |
-| `simulation.history-size` | `60` | Anzahl der beim Start rückwirkend erzeugten Messungen pro Station |
-| `warning.stale-after-intervals` | `3` | Ab diesem Alter (in Intervallen) gilt die letzte Messung als veraltet → `UNKNOWN` |
-| `api.key` | `${FLOODMONITOR_API_KEY:dev-key-change-me}` | API-Key für schreibende Zugriffe |
+| Property                        | Standard                                    | Bedeutung                                                                         |
+| ------------------------------- | -------------------------------------------:| --------------------------------------------------------------------------------- |
+| `simulation.interval`           | `10000`                                     | Intervall zwischen zwei Messungen (ms)                                            |
+| `simulation.enabled`            | `true`                                      | Simulation an/aus (in Tests `false`)                                              |
+| `simulation.history-size`       | `60`                                        | Anzahl der beim Start rückwirkend erzeugten Messungen pro Station                 |
+| `warning.stale-after-intervals` | `3`                                         | Ab diesem Alter (in Intervallen) gilt die letzte Messung als veraltet → `UNKNOWN` |
+| `api.key`                       | `${FLOODMONITOR_API_KEY:dev-key-change-me}` | API-Key für schreibende Zugriffe                                                  |
+| `grpc.server.enabled`           | `true`                                      | gRPC-Server aktivieren/deaktivieren (in Tests `false`)                            |
+| `grpc.server.address`           | `0.0.0.0`                                   | Bind-Adresse des gRPC-Servers                                                     |
+| `grpc.server.port`              | `9090`                                      | Port des gRPC-Servers                                                             |
 
 Werte lassen sich auch beim Start überschreiben, z. B. `./gradlew bootRun --args="--simulation.interval=2000"`.
 
@@ -104,13 +107,13 @@ und die serverseitig berechnete `currentWarningLevel`.
 
 Vorhandene Stationen:
 
-| ID | Name | Fluss | Normal / Warnung / Kritisch (cm) | aktiv |
-|---|---|---|---|---|
-| ST-001 | Wien Reichsbrücke | Donau | 280 / 450 / 600 | ja |
-| ST-002 | Linz | Donau | 330 / 500 / 650 | ja |
-| ST-003 | Innsbruck | Inn | 220 / 360 / 450 | ja |
-| ST-004 | Salzburg | Salzach | 250 / 420 / 550 | ja |
-| ST-005 | Graz | Mur | 150 / 280 / 380 | nein |
+| ID     | Name              | Fluss   | Normal / Warnung / Kritisch (cm) | aktiv |
+| ------ | ----------------- | ------- | -------------------------------- | ----- |
+| ST-001 | Wien Reichsbrücke | Donau   | 280 / 450 / 600                  | ja    |
+| ST-002 | Linz              | Donau   | 330 / 500 / 650                  | ja    |
+| ST-003 | Innsbruck         | Inn     | 220 / 360 / 450                  | ja    |
+| ST-004 | Salzburg          | Salzach | 250 / 420 / 550                  | ja    |
+| ST-005 | Graz              | Mur     | 150 / 280 / 380                  | nein  |
 
 ## Simulationsregeln
 
@@ -140,13 +143,13 @@ Jede neue Messung wird aus der **vorherigen Messung** derselben Station berechne
 
 Die Warnstufe wird ausschließlich serverseitig berechnet (`WarningLevelService`), in dieser Reihenfolge:
 
-| Bedingung | Warnstufe |
-|---|---|
-| keine Messung oder ungültiger Wasserstand (negativ / NaN) | `UNKNOWN` |
-| Wasserstand ≥ kritischer Wert | `CRITICAL` |
-| Wasserstand ≥ Warnwert | `WARNING` |
-| **Frühwarnung:** Wasserstand ≥ 90 % des Warnwerts **und** Anstieg ≥ 10 cm seit der letzten Messung **und** Niederschlag ≥ 10 mm/h | `WARNING` |
-| sonst | `NORMAL` |
+| Bedingung                                                                                                                         | Warnstufe  |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| keine Messung oder ungültiger Wasserstand (negativ / NaN)                                                                         | `UNKNOWN`  |
+| Wasserstand ≥ kritischer Wert                                                                                                     | `CRITICAL` |
+| Wasserstand ≥ Warnwert                                                                                                            | `WARNING`  |
+| **Frühwarnung:** Wasserstand ≥ 90 % des Warnwerts **und** Anstieg ≥ 10 cm seit der letzten Messung **und** Niederschlag ≥ 10 mm/h | `WARNING`  |
+| sonst                                                                                                                             | `NORMAL`   |
 
 Für die aktuelle Warnstufe einer Station (`currentWarningLevel`, Filter, Alerts) gilt zusätzlich:
 Ist die letzte Messung älter als `warning.stale-after-intervals × simulation.interval`, ist sie nicht mehr
@@ -154,16 +157,16 @@ aktuell → `UNKNOWN`.
 
 ## REST-Schnittstelle
 
-| Methode | Endpunkt | Parameter | Auth |
-|---|---|---|---|
-| GET | `/api/v1/stations` | `river`, `isActive`, `warningLevel` | – |
-| GET | `/api/v1/stations/{stationId}` | | – |
-| GET | `/api/v1/stations/{stationId}/measurements/latest` | | – |
-| GET | `/api/v1/stations/{stationId}/measurements` | `from`, `to`, `limit`, `warningLevel` | – |
-| GET | `/api/v1/stations/{stationId}/statistics` | `from`, `to` | – |
-| GET | `/api/v1/alerts` | `warningLevel`, `river` | – |
-| POST | `/api/v1/stations` | Body: Station (JSON oder XML) → `201 Created` + `Location` | `X-API-Key` |
-| DELETE | `/api/v1/stations/{stationId}` | → `204 No Content` | `X-API-Key` |
+| Methode | Endpunkt                                           | Parameter                                                  | Auth        |
+| ------- | -------------------------------------------------- | ---------------------------------------------------------- | ----------- |
+| GET     | `/api/v1/stations`                                 | `river`, `isActive`, `warningLevel`                        | –           |
+| GET     | `/api/v1/stations/{stationId}`                     |                                                            | –           |
+| GET     | `/api/v1/stations/{stationId}/measurements/latest` |                                                            | –           |
+| GET     | `/api/v1/stations/{stationId}/measurements`        | `from`, `to`, `limit`, `warningLevel`                      | –           |
+| GET     | `/api/v1/stations/{stationId}/statistics`          | `from`, `to`                                               | –           |
+| GET     | `/api/v1/alerts`                                   | `warningLevel`, `river`                                    | –           |
+| POST    | `/api/v1/stations`                                 | Body: Station (JSON oder XML) → `201 Created` + `Location` | `X-API-Key` |
+| DELETE  | `/api/v1/stations/{stationId}`                     | → `204 No Content`                                         | `X-API-Key` |
 
 - Alle Filter sind optional. `river` ignoriert Groß-/Kleinschreibung.
 - `from`/`to` im ISO-8601-Format, z. B. `2026-05-01T08:00:00Z` (beide Grenzen inklusive).
@@ -175,19 +178,19 @@ aktuell → `UNKNOWN`.
 
 ### Fehler
 
-| Situation | Status |
-|---|---:|
-| Anfrage erfolgreich | 200 |
-| Station angelegt (POST) | 201 |
-| Station gelöscht (DELETE) | 204 |
-| `from` nach `to`, ungültiges Datum, ungültige Warnstufe, `limit` außerhalb 1–1000, ungültiger/fehlender Body | 400 |
-| schreibender Zugriff ohne `X-API-Key` | 401 (+ `WWW-Authenticate`) |
-| schreibender Zugriff mit falschem `X-API-Key` | 403 |
-| unbekannte Station / Station ohne Messung / unbekannter Pfad | 404 |
-| `Accept` weder JSON noch XML | 406 (ohne Body) |
-| Station mit dieser ID existiert bereits | 409 |
-| `Content-Type` des Bodys weder JSON noch XML | 415 |
-| unerwarteter Fehler | 500 (ohne Stacktrace) |
+| Situation                                                                                                    | Status                     |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------:|
+| Anfrage erfolgreich                                                                                          | 200                        |
+| Station angelegt (POST)                                                                                      | 201                        |
+| Station gelöscht (DELETE)                                                                                    | 204                        |
+| `from` nach `to`, ungültiges Datum, ungültige Warnstufe, `limit` außerhalb 1–1000, ungültiger/fehlender Body | 400                        |
+| schreibender Zugriff ohne `X-API-Key`                                                                        | 401 (+ `WWW-Authenticate`) |
+| schreibender Zugriff mit falschem `X-API-Key`                                                                | 403                        |
+| unbekannte Station / Station ohne Messung / unbekannter Pfad                                                 | 404                        |
+| `Accept` weder JSON noch XML                                                                                 | 406 (ohne Body)            |
+| Station mit dieser ID existiert bereits                                                                      | 409                        |
+| `Content-Type` des Bodys weder JSON noch XML                                                                 | 415                        |
+| unerwarteter Fehler                                                                                          | 500 (ohne Stacktrace)      |
 
 Fehler werden (je nach `Accept`) als JSON oder XML geliefert:
 
@@ -360,22 +363,22 @@ Swagger UI:
 `simulation.enabled=false`). Die Testdaten werden in jedem Test fest angelegt, Zufallstests nutzen einen festen
 Seed (z. B. `new Random(42)`) – die Tests sind daher deterministisch.
 
-| Anforderung | Test |
-|---|---|
-| Alle Stationen als JSON | `FloodMonitorApiTest.stationsAsJsonByDefault` |
-| Alle Stationen als XML | `stationsAsXml`, `xmlSuffixReturnsXml` |
-| Existierende Station | `existingStation` |
-| Unbekannte Station | `unknownStation`, `unknownStationAsXml` |
-| Aktuellster Messwert | `latestMeasurement`, `latestMeasurementAsXml` |
-| Filterung nach Zeitraum | `filterByTimeRange` |
-| Ungültiger Zeitraum / Datumsformat | `fromAfterToIsRejected`, `invalidDateFormatIsRejected` |
-| Warnstufe NORMAL / WARNING / CRITICAL | `warningLevelsAreCalculatedServerSide`, `SimulationRulesTest.warningLevelThresholds` |
-| Nicht unterstütztes Format | `unsupportedFormat` (406) |
-| Maximales Limit | `limitBounds` (1000 ok, 1001 und -1 → 400) |
-| Filter Stationen / Alerts, Statistik | `stationFilters`, `alerts`, `statistics` |
-| 201 / 204 / 401 / 403 / 409 / 415 | `StationWriteApiTest` |
-| OpenAPI-Dokumentation, Webclient erreichbar | `openApiDocumentationIsAvailable`, `webclientIsServed` |
-| Simulationsregeln | `SimulationRulesTest` (Wertebereiche, Regen → Pegel/Durchfluss, Akku → MAINTENANCE) |
+| Anforderung                                 | Test                                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Alle Stationen als JSON                     | `FloodMonitorApiTest.stationsAsJsonByDefault`                                        |
+| Alle Stationen als XML                      | `stationsAsXml`, `xmlSuffixReturnsXml`                                               |
+| Existierende Station                        | `existingStation`                                                                    |
+| Unbekannte Station                          | `unknownStation`, `unknownStationAsXml`                                              |
+| Aktuellster Messwert                        | `latestMeasurement`, `latestMeasurementAsXml`                                        |
+| Filterung nach Zeitraum                     | `filterByTimeRange`                                                                  |
+| Ungültiger Zeitraum / Datumsformat          | `fromAfterToIsRejected`, `invalidDateFormatIsRejected`                               |
+| Warnstufe NORMAL / WARNING / CRITICAL       | `warningLevelsAreCalculatedServerSide`, `SimulationRulesTest.warningLevelThresholds` |
+| Nicht unterstütztes Format                  | `unsupportedFormat` (406)                                                            |
+| Maximales Limit                             | `limitBounds` (1000 ok, 1001 und -1 → 400)                                           |
+| Filter Stationen / Alerts, Statistik        | `stationFilters`, `alerts`, `statistics`                                             |
+| 201 / 204 / 401 / 403 / 409 / 415           | `StationWriteApiTest`                                                                |
+| OpenAPI-Dokumentation, Webclient erreichbar | `openApiDocumentationIsAvailable`, `webclientIsServed`                               |
+| Simulationsregeln                           | `SimulationRulesTest` (Wertebereiche, Regen → Pegel/Durchfluss, Akku → MAINTENANCE)  |
 
 ## Fragestellungen
 
@@ -404,6 +407,7 @@ ergeben sich erst aus einem Schema. XML ist ausführlicher (größer) als JSON.
 einen passenden `HttpMessageConverter` (`MappingJackson2HttpMessageConverter` für JSON,
 `MappingJackson2XmlHttpMessageConverter` für XML – vorhanden, weil `jackson-dataformat-xml` im Classpath ist).
 Die gewünschten Medientypen bestimmt in diesem Projekt die Konfiguration in `WebConfig`:
+
 1. URL endet auf `/xml` → XML,
 2. sonst der `Accept`-Header (`application/json` / `application/xml`), Browser-Aufrufe ausgenommen,
 3. sonst JSON (Standard).
@@ -426,12 +430,12 @@ dank Zustandslosigkeit gut skaliert und Client und Server lose koppelt.
 
 **5. Unterschied zwischen GET, POST, PUT und PATCH?**
 
-| Methode | Zweck | sicher | idempotent |
-|---|---|---|---|
-| GET | Repräsentation einer Ressource lesen, keine Änderung | ja | ja |
-| POST | Daten zur Verarbeitung senden, meist neue Ressource anlegen (`201` + `Location`) | nein | nein |
-| PUT | Ressource an der angegebenen URI vollständig ersetzen bzw. anlegen | nein | ja |
-| PATCH | Ressource teilweise ändern (nur die mitgeschickten Änderungen) | nein | nicht garantiert |
+| Methode | Zweck                                                                            | sicher | idempotent       |
+| ------- | -------------------------------------------------------------------------------- | ------ | ---------------- |
+| GET     | Repräsentation einer Ressource lesen, keine Änderung                             | ja     | ja               |
+| POST    | Daten zur Verarbeitung senden, meist neue Ressource anlegen (`201` + `Location`) | nein   | nein             |
+| PUT     | Ressource an der angegebenen URI vollständig ersetzen bzw. anlegen               | nein   | ja               |
+| PATCH   | Ressource teilweise ändern (nur die mitgeschickten Änderungen)                   | nein   | nicht garantiert |
 
 *Sicher* = ändert keinen Zustand auf dem Server; *idempotent* = mehrfaches Senden hat dieselbe Wirkung wie
 einmaliges Senden.
@@ -439,6 +443,7 @@ einmaliges Senden.
 [RFC 5789 – PATCH Method for HTTP](https://www.rfc-editor.org/rfc/rfc5789)
 
 **6. Welche Stellen muss ich für eine neue Request-Methode / einen neuen Pfad ändern?**
+
 1. **Controller:** neue Methode mit `@GetMapping`/`@PostMapping`/… und Pfad, Parameter mit `@PathVariable`,
    `@RequestParam` oder `@RequestBody` (ggf. neuer Controller mit `@RestController`).
 2. **Service:** die Geschäftslogik (Validierung, Berechnung) – der Controller ruft nur den Service auf.
@@ -495,12 +500,12 @@ Die korrigierte Variante ist in diesem Projekt `StationController.createStation`
 
 Für dieses Projekt wurde **Claude Code** (Anthropic) eingesetzt.
 
-| # | Prompt | Ergebnis |
-|---|---|---|
-| 1 | *(frühere Prompts zu Datenmodell, Simulation, Warnstufen, REST-Endpunkten, Content Negotiation, Fehlerbehandlung und Tests hier ergänzen)* | |
-| 2 | „Bitte schau, was bei dieser Aufgabenstellung schon umgesetzt wurde und was noch fehlt, und ergänze, kein github/git auch wenn gefordert:“ + vollständige Aufgabenstellung | Analyse des Stands; ergänzt wurden Webclient, OpenAPI/Swagger, API-Key-Authentifizierung, POST/DELETE (201/204/401/403/409/415) mit Tests, Korrektur der Simulation (unrealistisch hohe Pegel), Screenshots und die README-Abschnitte Sicherheit, OpenAPI, Webclient, Tests, Fragestellungen und Reflexion |
-| 3 | „bitte erstelle auch eine dokumentation.md datei welche den hauptcode (logik/wichtiger code) von jedem schritt hinschreibt …, darunter in 1-2 leichten sätzen schreibt was der code macht“ | [dokumentation.md](dokumentation.md) mit Code-Auszügen und kurzen Erklärungen zu allen Schritten |
-| 4 | „wir müssen das ganze Ding jetzt noch kurz abgabeready machen“ + Liste der Abgabe-Inhalte | Abgabe-Übersicht in der README, `application.example.properties`, exportierte OpenAPI-Dateien in `docs/`, Fix für `/v3/api-docs.yaml` (lieferte 406), Aufräumen (`.DS_Store`) |
+| #   | Prompt                                                                                                                                                                                     | Ergebnis                                                                                                                                                                                                                                                                                                   |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   |                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                            |
+| 2   | „Bitte schau, was bei dieser Aufgabenstellung schon umgesetzt wurde und was noch fehlt, und ergänze, kein github/git auch wenn gefordert:“ + vollständige Aufgabenstellung                 | Analyse des Stands; ergänzt wurden Webclient, OpenAPI/Swagger, API-Key-Authentifizierung, POST/DELETE (201/204/401/403/409/415) mit Tests, Korrektur der Simulation (unrealistisch hohe Pegel), Screenshots und die README-Abschnitte Sicherheit, OpenAPI, Webclient, Tests, Fragestellungen und Reflexion |
+| 3   | „bitte erstelle auch eine dokumentation.md datei welche den hauptcode (logik/wichtiger code) von jedem schritt hinschreibt …, darunter in 1-2 leichten sätzen schreibt was der code macht“ | [dokumentation.md](dokumentation.md) mit Code-Auszügen und kurzen Erklärungen zu allen Schritten                                                                                                                                                                                                           |
+| 4   | „wir müssen das ganze Ding jetzt noch kurz abgabeready machen“ + Liste der Abgabe-Inhalte                                                                                                  | Abgabe-Übersicht in der README, `application.example.properties`, exportierte OpenAPI-Dateien in `docs/`, Fix für `/v3/api-docs.yaml` (lieferte 406), Aufräumen (`.DS_Store`)                                                                                                                              |
 
 Alle von der KI erzeugten Teile wurden gelesen, mit `./gradlew test` geprüft und im laufenden Webclient getestet.
 
@@ -522,3 +527,100 @@ Alle von der KI erzeugten Teile wurden gelesen, mit `./gradlew test` geprüft un
   auf 3.5.7 aktualisiert.
 - **Veraltete Messungen:** Eine deaktivierte Station hätte sonst dauerhaft ihre letzte Warnstufe behalten –
   deshalb gilt eine Messung nach drei Intervallen als veraltet (`UNKNOWN`).
+
+---
+
+## gRPC-Erweiterung (`DEZSYS_GK72_FLOODMONITOR_GRPC`)
+
+Zusätzlich zur bestehenden REST-Schnittstelle (Port `8080`) stellt die Anwendung alle Abfragen sowie ein Live-Streaming neuer Messwerte über **gRPC** (Standardport `9090`) bereit. Beide Schnittstellen teilen sich dieselben Services (`StationService`, `MeasurementService`, `AlertService`) und denselben In-Memory-Datenbestand; der Python-Client kommuniziert direkt per gRPC mit dem Server (ohne Umweg über REST).
+
+### gRPC-Architektur & Vertrag (`src/main/proto/flood_monitor.proto`)
+
+```text
+src/main/proto/flood_monitor.proto     Proto3-Vertrag (package floodmonitor.v1)
+com.example.floodmonitor.grpc
+├── config/GrpcServerLifecycle.java    Startet/stoppt Netty-gRPC-Server auf grpc.server.port (9090)
+├── service/FloodMonitorGrpcService    Implementiert die 5 Unary-RPCs + SubscribeMeasurements
+├── mapper/ProtoMapper.java            Domain-Modelle ↔ Protobuf-Nachrichten (Instant ↔ Timestamp, Enums)
+├── stream/MeasurementSubscriptionManager  Verwaltet aktive Streams (begrenzte Queue, Thread-Sicherheit)
+└── error/GrpcExceptionMapper + Interceptor  Zentrale Übersetzung von Exceptions in gRPC-Statuscodes
+```
+
+* **Enum-Konventionen:** Protobuf-Enums nutzen ein gemeinsames Präfix und einen expliziten Nullwert (`WARNING_LEVEL_UNSPECIFIED = 0`, `STATION_STATUS_UNSPECIFIED = 0`), um „nicht gesetzt“ sauber von echten Fachwerten (`WARNING_LEVEL_UNKNOWN`, `WARNING_LEVEL_NORMAL`, …) zu trennen.
+* **Presence-Felder (`optional`):** Filter wie `optional bool is_active` oder `optional WarningLevel warning_level` erlauben die Unterscheidung zwischen „Filter weggelassen“ (`hasIsActive() == false`) und `is_active = false`.
+* **Streaming & Slow-Client-Schutz:** `MeasurementSubscriptionManager` registriert Abonnenten ohne Historien-Replay. Jeder Client erhält eine begrenzte `ArrayBlockingQueue` (Kapazität `64`) und serialisierte `onNext`-Auslieferung; läuft die Queue bei einem zu langsamen Client voll, wird der Stream sauber mit `RESOURCE_EXHAUSTED` beendet. Bei Client-Abbruch oder Deadline-Ablauf werden Ressourcen sofort freigegeben.
+
+### gRPC-Server & Python-Client starten
+
+1. **Server starten** (REST auf `8080`, gRPC auf `9090`):
+   ```bash
+   ./gradlew bootRun          # Windows: gradlew.bat bootRun
+   ./gradlew clean test       # baut inkl. Proto-Codegenerierung und führt alle Tests aus
+   ```
+2. **Python-Client einrichten und ausführen** (`client/flood_client.py`):
+   ```bash
+   pip install -r client/requirements.txt
+   python client/generate_proto.py
+   ```
+   Beispiele für Unary-Aufrufe (Blocking-Stub mit Deadline) und Server-Streaming (Async-Stub):
+   ```bash
+   python client/flood_client.py stations
+   python client/flood_client.py stations --river Donau --active true
+   python client/flood_client.py station ST-001
+   python client/flood_client.py latest ST-001
+   python client/flood_client.py history ST-001 --limit 10 --warning-level NORMAL
+   python client/flood_client.py alerts
+   python client/flood_client.py subscribe ST-001 --max-events 3
+   ```
+
+### Beispiel einer abwärtskompatiblen Vertragsänderung
+
+Möchte man z. B. bei `Measurement` ein neues Feld `optional double humidity = 10;` ergänzen:
+1. Eine **neue, bisher unbenutzte Feldnummer** (`10`) vergeben – bestehende Feldnummern (`1`–`9`) und Typen bleiben unverändert.
+2. Alte Clients ignorieren unbekannte Felder automatisch; neue Clients erhalten den Standardwert (`0.0` bzw. `hasHumidity() == false`), wenn ein alter Server das Feld noch nicht sendet.
+3. Auch bei Enums dürfen nur neue Werte am Ende ergänzt werden, ohne bestehende Zahlenwerte umzubelegen.
+
+### Vergleich: REST (GK7.1) vs. gRPC (GK7.2)
+
+| Kriterium | REST (JSON/XML über HTTP/1.1) | gRPC (Protobuf über HTTP/2) |
+|---|---|---|
+| **Vertrag** | Optional (OpenAPI/Swagger) | Zwingend (`.proto`-Datei, Codegenerierung) |
+| **Datenformat** | Text (JSON/XML), gut menschenlesbar | Binär (Protobuf), kompakt und schnell |
+| **Kommunikation** | Request-Response (Polling für Updates) | Unary + natives Server-/Client-/Bidi-Streaming |
+| **Browser-Support** | Direkt über `fetch`/jQuery | Nicht nativ (benötigt gRPC-Web / Proxy) |
+| **Fehlerbehandlung** | HTTP-Statuscodes (`400`, `404`) + `ApiError` | gRPC-Statuscodes (`INVALID_ARGUMENT`, `NOT_FOUND`, `DEADLINE_EXCEEDED`) |
+
+### Fragestellungen zu gRPC (mit Quellen)
+
+1. **Was ist gRPC und wie unterscheidet sich sein Kommunikationsmodell vom REST-Interface?**
+   gRPC ist ein Open-Source-RPC-Framework (Remote Procedure Call), bei dem der Client Methoden auf dem Server so aufruft, als wären sie lokale Funktionen. Statt Ressourcen über URLs und HTTP-Verben zu manipulieren (REST), definiert man in gRPC Service-Methoden und stark typisierte Nachrichten. (*Quelle:* [gRPC – Introduction to gRPC](https://grpc.io/docs/what-is-grpc/introduction/))
+2. **Welche Rolle spielt HTTP/2 in gRPC?**
+   HTTP/2 dient als Transportprotokoll und ermöglicht binäres Framing, Header-Kompression (HPACK), Multiplexing mehrerer paralleler Aufrufe über eine einzige TCP-Verbindung sowie bidirektionales Streaming. (*Quelle:* [gRPC over HTTP2](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md))
+3. **Was sind Protocol Buffers und wozu dient eine `.proto`-Datei?**
+   Protocol Buffers (Protobuf) sind ein sprach- und plattformunabhängiges Binärformat zur Serialisierung strukturierter Daten. Die `.proto`-Datei beschreibt Nachrichtenfelder, Datentypen, Feldnummern und `service`-Schnittstellen als verbindlichen Vertrag. (*Quelle:* [Protobuf Overview](https://protobuf.dev/overview/))
+4. **Welche Teile des Java-Codes werden generiert und welche müssen Entwickler selbst schreiben?**
+   Aus der `.proto`-Datei werden die Datenklassen (`Station`, `Measurement`, …), Builder, Enum-Klassen, die abstrakte Service-Basisklasse (`FloodMonitorServiceImplBase`) sowie Blocking- und Async-Stubs generiert. Selbst geschrieben werden die Service-Implementierung (`FloodMonitorGrpcService`), Mapper, Fehlerbehandlung, Streaming-Verwaltung und Server-Konfiguration. (*Quelle:* [gRPC Java Basics](https://grpc.io/docs/languages/java/basics/))
+5. **Wie unterscheiden sich Unary, Server-Streaming, Client-Streaming und Bidirectional-Streaming?**
+   *Unary*: 1 Request → 1 Response; *Server-Streaming*: 1 Request → Stream aus vielen Responses (`SubscribeMeasurements`); *Client-Streaming*: Stream aus vielen Requests → 1 Response; *Bidirectional*: beide Seiten senden unabhängig voneinander Streams. (*Quelle:* [gRPC Core Concepts](https://grpc.io/docs/what-is-grpc/core-concepts/))
+6. **Warum müssen Feldnummern in Protocol Buffers stabil bleiben?**
+   Protobuf identifiziert Felder auf der Leitung nicht über Namen, sondern ausschließlich über ihre numerische Tag-Nummer. Ändert oder recycelt man eine Nummer, interpretieren alte und neue Clients die Bytes falsch. (*Quelle:* [Protobuf Language Guide – Field Numbers](https://protobuf.dev/programming-guides/proto3/#assigning))
+7. **Wie unterscheiden sich ein weggelassenes skalares Feld und ein Feld mit Default-Wert? Wie wird Presence abgebildet?**
+   Im Standard-`proto3` besitzen skalare Felder keine explizite Presence (ein auf `false` oder `0` gesetztes Feld wird nicht übertragen und ist nicht von „weggelassen“ unterscheidbar). Mit dem Schlüsselwort `optional` (oder Wrapper-/Message-Typen wie `Timestamp`) generiert Protobuf `has...()`-Methoden zur expliziten Presence-Prüfung. (*Quelle:* [Protobuf Field Presence](https://protobuf.dev/programming-guides/field_presence/))
+8. **Wie unterscheiden sich gRPC-Statuscodes von HTTP-Statuscodes?**
+   HTTP-Statuscodes (`200`, `404`, `400`, `500`) beschreiben das Ergebnis von HTTP-Ressourcenanfragen. gRPC nutzt eigene, protokollnahe Statuscodes wie `OK`, `INVALID_ARGUMENT`, `NOT_FOUND`, `DEADLINE_EXCEEDED`, `CANCELLED` und `RESOURCE_EXHAUSTED` unabhängig vom Transport-HTTP-Code (`200` bei HTTP/2-Stream). (*Quelle:* [gRPC Status Codes](https://grpc.io/docs/guides/status-codes/))
+9. **Was sind Deadlines und Cancellation, und warum sind sie bei langlebigen Streams wichtig?**
+   Eine Deadline legt fest, bis wann ein RPC spätestens abgeschlossen sein muss; Cancellation bricht einen laufenden Call aktiv ab. Beide verhindern bei langlebigen Streams, dass verwaiste Subscriptions unbegrenzt Server-Ressourcen (Threads, Speicher) blockieren. (*Quelle:* [gRPC Deadlines](https://grpc.io/docs/guides/deadlines/), [Cancellation](https://grpc.io/docs/guides/cancellation/))
+10. **Was sind die Aufgaben von Channel, Stub und Server-Interceptor?**
+    Ein *Channel* verwaltet die HTTP/2-Verbindung zum Server; ein *Stub* ist das generierte Client-Proxy-Objekt für RPC-Aufrufe; ein *Server-Interceptor* fängt eingehende Calls zentral vor/nach der Service-Logik ab (z. B. für einheitliches Exception-Mapping in `GrpcExceptionInterceptor`). (*Quelle:* [gRPC Core Concepts](https://grpc.io/docs/what-is-grpc/core-concepts/))
+11. **Warum kann ein nativer gRPC-Service nicht direkt aus Browser-JavaScript wie ein REST-Endpunkt konsumiert werden?**
+    Browser-APIs (`fetch`, `XMLHttpRequest`) geben keinen direkten Zugriff auf HTTP/2-Frames und Trailer-Header, die natives gRPC voraussetzt. Dafür bräuchte man einen Proxy wie Envoy und das angepasste Protokoll **gRPC-Web**. (*Quelle:* [gRPC-Web Architecture](https://grpc.io/docs/platforms/web/basics/))
+12. **Wie wurde ein Slow-Client-Schutz im Projekt umgesetzt?**
+    Jeder Stream-Abonnent in `MeasurementSubscriptionManager` besitzt eine begrenzte `ArrayBlockingQueue` (64 Elemente). Kann ein Client die Nachrichten nicht schnell genug abnehmen und die Queue läuft voll, wird genau diese Subscription mit `RESOURCE_EXHAUSTED` beendet, ohne andere Clients oder den Simulator zu blockieren.
+13. **Ist gRPC immer schneller oder besser als REST?**
+    Nein. Bei hohem Durchsatz, Microservice-zu-Microservice-Kommunikation, strengen Verträgen oder Echtzeit-Streaming ist gRPC durch Protobuf und HTTP/2 meist überlegen. Für öffentliche Web-APIs, direkte Browser-Clients, einfaches HTTP-Caching oder Debugging mit `curl` ist REST oft einfacher und passender. (*Quelle:* [gRPC vs REST](https://grpc.io/docs/what-is-grpc/faq/))
+
+### Reflexion (gRPC)
+
+- **Python-Client & `from`-Schlüsselwort:** Im Proto-Request heißt das Startdatum `from`, was in Python ein reserviertes Schlüsselwort ist – im Client wird das Feld daher sauber über `getattr(req, "from")` gesetzt.
+- **Abgrenzung von `UNSPECIFIED` vs. `UNKNOWN`:** Ein eigenes `*_UNSPECIFIED = 0` verhindert, dass fehlende Enum-Felder versehentlich als `NORMAL` oder `UNKNOWN` interpretiert werden.
+- **Thread-Sicherheit beim Streaming:** Da `MeasurementService.addMeasurement(...)` aus dem Simulator-Thread läuft, dürfen `StreamObserver.onNext(...)`-Aufrufe nie unkoordiniert aus verschiedenen Threads passieren; die entkoppelte Auslieferung per Queue und `synchronized (observer)` löst das sauber.
